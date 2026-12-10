@@ -5,9 +5,9 @@ export const SITE = {
   legal: 'Afra Ventures Private Limited',
   tagline: 'Hire with Us',
   domain: 'https://coretalents.in',
-  phone: '+91 94038 92971',
-  phoneRaw: '919403892971',
-  whatsapp: '919944509441', // CONFIRM: proposal PDF shows 9944940051
+  phone: '+91 99449 40051',
+  phoneRaw: '919944940051',
+  whatsapp: '919944940051',
   email: 'hello@coretalents.in',
   address: 'No. 78, Lenin Street, Kosapalayam, Puducherry – 605013',
   hours: 'Mon-Sat, 9:30 AM - 6:30 PM',
