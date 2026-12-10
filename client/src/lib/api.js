@@ -3,6 +3,15 @@ export const API_URL = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
 
 // POST a form submission directly to n8n.
 export function sendLead(data) {
+  // backup copy to our own inbox; never blocks or fails the real submission
+  if (API_URL) {
+    fetch(`${API_URL}/api/lead-copy`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+      keepalive: true,
+    }).catch(() => {});
+  }
   return fetch(N8N_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

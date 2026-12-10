@@ -6,6 +6,7 @@ import multer from 'multer';
 import { env } from './config/env.js';
 import authRoutes from './routes/auth.js';
 import { adminPopups, publicPopups } from './routes/popups.js';
+import leadCopy from './routes/leadCopy.js';
 import { syncAdmin, seedPopups } from './seed.js';
 
 const app = express();
@@ -22,6 +23,7 @@ app.get('/api/health', (req, res) => res.json({ ok: true }));
 app.use('/api/admin', authRoutes);
 app.use('/api/admin/popups', adminPopups);
 app.use('/api/popups', publicPopups);
+app.use('/api/lead-copy', leadCopy);
 
 app.use((req, res) => res.status(404).json({ error: 'Not found' }));
 

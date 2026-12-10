@@ -25,4 +25,12 @@ export const env = {
   jwtExpires: process.env.JWT_EXPIRES || '7d',
   uploadDir: path.resolve(ROOT, process.env.UPLOAD_DIR || 'uploads'),
   maxUploadBytes: (Number(process.env.MAX_UPLOAD_MB) || 5) * 1024 * 1024,
+  // Optional: copy of every website form to our own inbox. Off until SMTP_PASS is set.
+  smtp: {
+    host: process.env.SMTP_HOST || 'smtp.hostinger.com',
+    port: Number(process.env.SMTP_PORT) || 465,
+    user: (process.env.SMTP_USER || 'hello@coretalents.in').trim(),
+    pass: process.env.SMTP_PASS || '',
+    copyTo: (process.env.LEAD_COPY_TO || 'hello@coretalents.in').trim(),
+  },
 };
