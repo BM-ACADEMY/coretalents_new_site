@@ -4,6 +4,7 @@ Add a line for every change, newest first. Format: date, who, what, and the task
 
 ## 21 Dec 2026
 
+- Added read-only `/api/admin/applications` endpoint with job title, status, date range, location (contains), and name/phone search filters, paging, sorting, signed resume links, `TeamActivityLog` view logging, and updated the Recruitment admin UI (`#687`).
 - Added `telecaller` staff preset and `ct_recruitment_view` / `ct_requirement_manage` permissions in both server (`server/src/config/permissions.js`) and client (`client/src/admin/permissions.js`), enforced 403 permission checks on protected routes, hid unauthorized menu items in the admin sidebar while keeping full access for `admin`, and added sync/403 tests (`#686`).
 
 ## 10 Dec 2026

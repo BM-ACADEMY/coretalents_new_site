@@ -7,6 +7,7 @@ import { env } from './config/env.js';
 import authRoutes from './routes/auth.js';
 import { adminPopups, publicPopups } from './routes/popups.js';
 import { recruitmentRouter, requirementsRouter } from './routes/recruitment.js';
+import { applicationsRouter } from './routes/applications.js';
 import leadCopy from './routes/leadCopy.js';
 import { syncAdmin, seedPopups } from './seed.js';
 
@@ -25,6 +26,7 @@ app.use('/api/admin', authRoutes);
 app.use('/api/admin/popups', adminPopups);
 app.use('/api/admin/recruitment', recruitmentRouter);
 app.use('/api/admin/requirements', requirementsRouter);
+app.use('/api/admin/applications', applicationsRouter);
 app.use('/api/popups', publicPopups);
 app.use('/api/lead-copy', leadCopy);
 
