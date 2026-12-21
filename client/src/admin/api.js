@@ -48,3 +48,6 @@ export const createPopup = (form) => request('/popups', { method: 'POST', body: 
 export const updatePopup = (id, form) => request(`/popups/${id}`, { method: 'PUT', body: form }).then((d) => d.popup);
 export const setPopupActive = (id, active) => request(`/popups/${id}/active`, { method: 'PATCH', body: { active } }).then((d) => d.popup);
 export const deletePopup = (id) => request(`/popups/${id}`, { method: 'DELETE' });
+
+export const listRecruitment = () => request('/recruitment');
+export const listRequirements = () => request('/requirements');

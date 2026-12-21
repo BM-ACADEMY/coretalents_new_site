@@ -2,6 +2,10 @@
 
 Add a line for every change, newest first. Format: date, who, what, and the task number from `docs/TASKS.md`.
 
+## 21 Dec 2026
+
+- Added `telecaller` staff preset and `ct_recruitment_view` / `ct_requirement_manage` permissions in both server (`server/src/config/permissions.js`) and client (`client/src/admin/permissions.js`), enforced 403 permission checks on protected routes, hid unauthorized menu items in the admin sidebar while keeping full access for `admin`, and added sync/403 tests (`#686`).
+
 ## 10 Dec 2026
 
 - Website phone and WhatsApp number changed to +91 99449 40051 everywhere (footer, contact page, call and WhatsApp links, structured data); the old 94038 92971 footer number and the 99445 09441 WhatsApp number are gone. `docs/BUSINESS_RULES.md` still lists 99445 09441 as approved and needs Kamar to update it.

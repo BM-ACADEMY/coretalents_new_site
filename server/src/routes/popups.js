@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import mongoose from 'mongoose';
 import Popup, { TYPES, TRIGGERS, EFFECTS, FREQUENCIES } from '../models/Popup.js';
-import { requireAdmin } from '../middleware/auth.js';
+import { requireAdmin, requireRole } from '../middleware/auth.js';
 import { uploadImage } from '../middleware/upload.js';
 import { removeUpload } from '../lib/files.js';
 
@@ -16,7 +16,7 @@ publicPopups.get('/active', async (req, res) => {
 
 // ---------- admin: manage popups ----------
 export const adminPopups = Router();
-adminPopups.use(requireAdmin);
+adminPopups.use(requireAdmin, requireRole('admin'));
 
 const SIZE = { min: 200, max: 1200 };
 

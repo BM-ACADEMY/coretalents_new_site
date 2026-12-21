@@ -2,16 +2,44 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Plus } from '@phosphor-icons/react';
 import { listPopups } from './api';
+import { useAuth } from './auth';
+import { hasPermission, PERMISSIONS } from './permissions';
 import { Alert, Badge, PageHead } from './ui';
 import { triggerText } from './popupText';
 
 export default function Dashboard() {
+  const { admin } = useAuth();
+  const isAdmin = admin?.role === 'admin';
   const [popups, setPopups] = useState(null);
   const [error, setError] = useState('');
 
   useEffect(() => {
+    if (!isAdmin) return;
     listPopups().then(setPopups).catch((err) => setError(err.message));
-  }, []);
+  }, [isAdmin]);
+
+  if (!isAdmin) {
+    return (
+      <>
+        <PageHead title="Dashboard" text="Quick access to your assigned CoreTalents tools." />
+        <div className="a-card">
+          <div className="a-card-head">
+            <h2 className="a-h2">Assigned sections</h2>
+          </div>
+          {hasPermission(admin, PERMISSIONS.CT_RECRUITMENT_VIEW) && (
+            <Link className="a-row" to="/admin/recruitment">
+              <span className="a-row-main"><strong>Recruitment</strong><small>View recruitment records</small></span>
+            </Link>
+          )}
+          {hasPermission(admin, PERMISSIONS.CT_REQUIREMENT_MANAGE) && (
+            <Link className="a-row" to="/admin/requirements">
+              <span className="a-row-main"><strong>Requirements</strong><small>Manage employer requirements</small></span>
+            </Link>
+          )}
+        </div>
+      </>
+    );
+  }
 
   const list = popups || [];
   const live = list.filter((p) => p.active);
