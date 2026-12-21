@@ -51,3 +51,11 @@ export const deletePopup = (id) => request(`/popups/${id}`, { method: 'DELETE' }
 
 export const listRecruitment = () => request('/recruitment');
 export const listRequirements = () => request('/requirements');
+export const listApplications = (params = {}) => {
+  const query = new URLSearchParams();
+  for (const [k, v] of Object.entries(params)) {
+    if (v !== undefined && v !== null && String(v).trim() !== '') query.set(k, String(v).trim());
+  }
+  const qs = query.toString();
+  return request(`/applications${qs ? `?${qs}` : ''}`);
+};
