@@ -14,7 +14,14 @@ process.env.ADMIN_PASSWORD ||= 'test-password-123';
 process.env.JWT_SECRET ||= 'test-jwt-secret-at-least-32-characters-long';
 
 const { signToken, requireAdmin, requirePermission, requireRole } = await import('../src/middleware/auth.js');
-const { recruitmentRouter, requirementsRouter } = await import('../src/routes/recruitment.js');
+const { recruitmentRouter } = await import('../src/routes/recruitment.js');
+const { createRequirementsRouter } = await import('../src/routes/requirements.js');
+
+const requirementsRouter = createRequirementsRouter({
+  RequirementModel: {
+    find: () => ({ sort: () => ({ lean: async () => [] }) }),
+  },
+});
 
 test('server and client permission files stay in sync', () => {
   assert.deepEqual(serverPerms.PERMISSIONS, clientPerms.PERMISSIONS);
