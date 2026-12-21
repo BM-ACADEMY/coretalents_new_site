@@ -50,7 +50,17 @@ export const setPopupActive = (id, active) => request(`/popups/${id}/active`, { 
 export const deletePopup = (id) => request(`/popups/${id}`, { method: 'DELETE' });
 
 export const listRecruitment = () => request('/recruitment');
-export const listRequirements = () => request('/requirements');
+export const listRequirements = (params = {}) => {
+  const query = new URLSearchParams();
+  for (const [k, v] of Object.entries(params)) {
+    if (v !== undefined && v !== null && String(v).trim() !== '') query.set(k, String(v).trim());
+  }
+  const qs = query.toString();
+  return request(`/requirements${qs ? `?${qs}` : ''}`);
+};
+export const createRequirement = (body) => request('/requirements', { method: 'POST', body });
+export const updateRequirement = (id, body) => request(`/requirements/${id}`, { method: 'PUT', body });
+export const setRequirementStatus = (id, status) => request(`/requirements/${id}/status`, { method: 'PATCH', body: { status } });
 export const listApplications = (params = {}) => {
   const query = new URLSearchParams();
   for (const [k, v] of Object.entries(params)) {
