@@ -3,6 +3,7 @@ import bcrypt from 'bcryptjs';
 import rateLimit from 'express-rate-limit';
 import Admin from '../models/Admin.js';
 import { requireAdmin, signToken } from '../middleware/auth.js';
+import { resolvePermissions } from '../config/permissions.js';
 
 const router = Router();
 
@@ -24,11 +25,13 @@ router.post('/login', loginLimit, async (req, res) => {
   const ok = admin && await bcrypt.compare(password, admin.passwordHash);
   if (!ok) return res.status(401).json({ error: 'Wrong email or password' });
 
-  return res.json({ token: signToken(admin), admin: { email: admin.email } });
+  const role = admin.role || 'admin';
+  const permissions = resolvePermissions({ role, permissions: admin.permissions });
+  return res.json({ token: signToken(admin), admin: { email: admin.email, role, permissions } });
 });
 
 router.get('/me', requireAdmin, (req, res) => {
-  res.json({ admin: { email: req.admin.email } });
+  res.json({ admin: { email: req.admin.email, role: req.admin.role, permissions: req.admin.permissions } });
 });
 
 export default router;

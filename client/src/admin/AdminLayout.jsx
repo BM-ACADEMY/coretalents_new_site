@@ -1,12 +1,23 @@
 import { Fragment, useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
-import { ArrowSquareOut, Browsers, CaretRight, SidebarSimple, SignOut, SquaresFour } from '@phosphor-icons/react';
+import { ArrowSquareOut, Browsers, CaretRight, ClipboardText, SidebarSimple, SignOut, SquaresFour, UsersThree } from '@phosphor-icons/react';
 import { useAuth } from './auth';
+import { hasPermission, PERMISSIONS, STAFF_PRESETS } from './permissions';
 
 const NAV = [
   { to: '/admin', label: 'Dashboard', icon: SquaresFour, end: true },
-  { to: '/admin/popups', label: 'Popups', icon: Browsers },
+  { to: '/admin/popups', label: 'Popups', icon: Browsers, role: 'admin' },
+  { to: '/admin/recruitment', label: 'Recruitment', icon: UsersThree, permission: PERMISSIONS.CT_RECRUITMENT_VIEW },
+  { to: '/admin/requirements', label: 'Requirements', icon: ClipboardText, permission: PERMISSIONS.CT_REQUIREMENT_MANAGE },
 ];
+
+export function canSeeNavItem(user, item) {
+  if (!user) return false;
+  if (user.role === 'admin') return true;
+  if (item.role && user.role !== item.role) return false;
+  if (item.permission && !hasPermission(user, item.permission)) return false;
+  return true;
+}
 
 const COLLAPSED = 'ct_admin_sidebar';
 
@@ -18,6 +29,10 @@ function crumbs(pathname) {
   if (parts[0] === 'popups') {
     out.push({ label: 'Popups', to: parts[1] ? '/admin/popups' : undefined });
     if (parts[1]) out.push({ label: parts[1] === 'new' ? 'New popup' : 'Edit popup' });
+  } else if (parts[0] === 'recruitment') {
+    out.push({ label: 'Recruitment' });
+  } else if (parts[0] === 'requirements') {
+    out.push({ label: 'Requirements' });
   }
   return out;
 }
@@ -43,6 +58,8 @@ export default function AdminLayout() {
   }
 
   const trail = crumbs(pathname);
+  const visibleNav = NAV.filter((item) => canSeeNavItem(admin, item));
+  const roleLabel = STAFF_PRESETS[admin?.role]?.label || 'Admin';
 
   return (
     <div className="a-shell" data-collapsed={collapsed || undefined} data-mobile-open={mobileOpen || undefined}>
@@ -54,7 +71,7 @@ export default function AdminLayout() {
 
         <nav className="a-side-nav">
           <p className="a-side-label">Manage</p>
-          {NAV.map(({ to, label, icon: Icon, end }) => (
+          {visibleNav.map(({ to, label, icon: Icon, end }) => (
             <NavLink key={to} to={to} end={end} className="a-side-item" title={label}>
               <Icon size={18} /><span>{label}</span>
             </NavLink>
@@ -67,7 +84,7 @@ export default function AdminLayout() {
 
         <div className="a-side-foot">
           <span className="a-avatar" aria-hidden="true">{(admin?.email || 'A')[0].toUpperCase()}</span>
-          <span className="a-side-text"><strong>Admin</strong><small>{admin?.email}</small></span>
+          <span className="a-side-text"><strong>{roleLabel}</strong><small>{admin?.email}</small></span>
           <button type="button" className="a-icon-btn" onClick={signOut} aria-label="Sign out" title="Sign out">
             <SignOut size={16} />
           </button>
