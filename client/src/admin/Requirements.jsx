@@ -21,16 +21,20 @@ export default function Requirements() {
   const [form, setForm] = useState(EMPTY_FORM);
   const [editingId, setEditingId] = useState(null);
   const [showForm, setShowForm] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
 
   async function load(params = { status: filterStatus, search }) {
+    setLoading(true);
     try {
       const res = await listRequirements(params);
       setItems(res.requirements || []);
       setError('');
     } catch (err) {
       setError(err.message);
+    } finally {
+      setLoading(false);
     }
   }
 
@@ -102,14 +106,15 @@ export default function Requirements() {
       <Alert>{error}</Alert>
 
       {showForm && (
-        <form className="a-card" onSubmit={handleSubmit}>
-          <div className="a-card-head">
+        <form className="a-card a-card-pad a-requirements-card" onSubmit={handleSubmit}>
+          <div className="a-card-head a-card-head-flush">
             <h2 className="a-h2">{editingId ? 'Edit requirement' : 'New requirement'}</h2>
           </div>
-          <div className="a-filters">
+          <div className="a-two">
             <label className="a-field">
-              <span>Title *</span>
+              <span className="a-label">Title *</span>
               <input
+                className="a-input"
                 type="text"
                 required
                 value={form.title}
@@ -118,8 +123,9 @@ export default function Requirements() {
               />
             </label>
             <label className="a-field">
-              <span>Openings *</span>
+              <span className="a-label">Openings *</span>
               <input
+                className="a-input"
                 type="number"
                 min={1}
                 required
@@ -128,8 +134,9 @@ export default function Requirements() {
               />
             </label>
             <label className="a-field">
-              <span>Skills (comma-separated)</span>
+              <span className="a-label">Skills (comma-separated)</span>
               <input
+                className="a-input"
                 type="text"
                 value={form.skills}
                 onChange={(e) => setForm({ ...form, skills: e.target.value })}
@@ -137,8 +144,9 @@ export default function Requirements() {
               />
             </label>
             <label className="a-field">
-              <span>Experience</span>
+              <span className="a-label">Experience</span>
               <input
+                className="a-input"
                 type="text"
                 value={form.experience}
                 onChange={(e) => setForm({ ...form, experience: e.target.value })}
@@ -146,8 +154,9 @@ export default function Requirements() {
               />
             </label>
             <label className="a-field">
-              <span>Location</span>
+              <span className="a-label">Location</span>
               <input
+                className="a-input"
                 type="text"
                 value={form.location}
                 onChange={(e) => setForm({ ...form, location: e.target.value })}
@@ -155,23 +164,24 @@ export default function Requirements() {
               />
             </label>
             <label className="a-field">
-              <span>Status</span>
-              <select value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}>
+              <span className="a-label">Status</span>
+              <select className="a-input" value={form.status} onChange={(e) => setForm({ ...form, status: e.target.value })}>
                 {STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
               </select>
             </label>
           </div>
-          <label className="a-field" style={{ marginTop: 12 }}>
-            <span>Notes</span>
+          <label className="a-field">
+            <span className="a-label">Notes</span>
             <textarea
+              className="a-input a-textarea"
               rows={2}
               value={form.notes}
               onChange={(e) => setForm({ ...form, notes: e.target.value })}
               placeholder="Shift timings, salary band, language notes..."
             />
           </label>
-          <div className="a-pager">
-            <button type="button" className="a-btn" onClick={() => setShowForm(false)}>Cancel</button>
+          <div className="a-form-actions">
+            <button type="button" className="a-btn a-btn-outline" onClick={() => setShowForm(false)}>Cancel</button>
             <button type="submit" className="a-btn a-btn-primary" disabled={saving}>
               {saving ? 'Saving…' : editingId ? 'Save changes' : 'Create requirement'}
             </button>
@@ -179,11 +189,12 @@ export default function Requirements() {
         </form>
       )}
 
-      <div className="a-card">
+      <div className="a-card a-requirements-card">
         <div className="a-filters">
           <label className="a-field">
-            <span>Search</span>
+            <span className="a-label">Search</span>
             <input
+              className="a-input"
               type="search"
               placeholder="Title, skill, or location..."
               value={search}
@@ -191,23 +202,36 @@ export default function Requirements() {
             />
           </label>
           <label className="a-field">
-            <span>Status</span>
-            <select value={filterStatus} onChange={(e) => setFilterStatus(e.target.value)}>
+            <span className="a-label">Status</span>
+            <select className="a-input" value={filterStatus} onChange={(e) => setFilterStatus(e.target.value)}>
               <option value="">All statuses</option>
               {STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
             </select>
           </label>
+          <div className="a-recruitment-reset">
+            <button
+              type="button"
+              className="a-btn a-btn-outline"
+              onClick={() => { setSearch(''); setFilterStatus(''); }}
+            >
+              Reset filters
+            </button>
+          </div>
         </div>
       </div>
 
-      <div className="a-card">
+      <div className="a-card a-requirements-card" aria-busy={loading}>
         <div className="a-card-head">
           <h2 className="a-h2">Requirement records ({items ? items.length : '–'})</h2>
         </div>
-        {!items && <p className="a-empty-line">Loading…</p>}
-        {items && !items.length && <p className="a-empty-line">No requirements yet.</p>}
+        {loading && !items && <p className="a-empty-line" role="status">Loading requirements…</p>}
+        {!loading && items && !items.length && (
+          <p className="a-empty-line">
+            {filterStatus || search ? 'No requirements match the current filters.' : 'No requirements yet.'}
+          </p>
+        )}
         {!!items?.length && (
-          <div className="a-table-wrap">
+          <div className="a-table-wrap" role="region" aria-label="Requirement records table" tabIndex={0}>
             <table className="a-table">
               <thead>
                 <tr>
@@ -234,6 +258,7 @@ export default function Requirements() {
                     <td>{item.location || '–'}</td>
                     <td>
                       <select
+                        className="a-input a-select-sm"
                         aria-label={`Status for ${item.title}`}
                         value={item.status}
                         onChange={(e) => handleStatusChange(item.id, e.target.value)}
@@ -243,7 +268,7 @@ export default function Requirements() {
                     </td>
                     <td><Badge>{item.createdBy}</Badge></td>
                     <td>
-                      <button type="button" className="a-btn" onClick={() => openEdit(item)}>Edit</button>
+                      <button type="button" className="a-btn a-btn-outline a-btn-sm" onClick={() => openEdit(item)}>Edit</button>
                     </td>
                   </tr>
                 ))}

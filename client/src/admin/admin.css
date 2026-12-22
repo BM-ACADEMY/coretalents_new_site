@@ -269,14 +269,17 @@
 .a-sub{display:block;color:var(--a-muted,#6b7280);font-size:.78rem;margin-top:2px}
 .a-pager{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;flex-wrap:wrap}
 
-/* Recruitment: standard admin controls and contained table scrolling. */
-.a-recruitment-card{min-width:0;margin-bottom:16px}
-.a-recruitment-card .a-filters{padding:16px;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr))}
+/* Recruitment & Requirements: standard admin controls and contained table scrolling. */
+.a-recruitment-card,.a-requirements-card{min-width:0;margin-bottom:16px}
+.a-recruitment-card .a-filters,.a-requirements-card .a-filters{padding:16px;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr))}
 .a-recruitment-reset{display:flex;align-items:flex-end}
-.a-recruitment-card .a-pager{padding:0 16px 16px}
+.a-recruitment-card .a-pager,.a-requirements-card .a-pager{padding:0 16px 16px}
+.a-form-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.a-select-sm{height:30px;padding:0 8px;font-size:.8rem;min-width:124px}
 @media(max-width:479px){
-  .a-recruitment-card .a-filters{grid-template-columns:minmax(0,1fr)}
+  .a-recruitment-card .a-filters,.a-requirements-card .a-filters{grid-template-columns:minmax(0,1fr)}
   .a-recruitment-reset .a-btn{width:100%}
+  .a-form-actions .a-btn{flex:1}
 }
 
 /* Keep recruitment labels readable against light admin surfaces. */
