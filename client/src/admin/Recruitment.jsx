@@ -44,7 +44,7 @@ export default function Recruitment() {
   const pagination = data?.pagination || { page: 1, totalPages: 1, total: 0 };
   return (
     <>
-      <PageHead title="Recruitment" text="Read-only candidate applications list. Every view is logged." />
+      <div className="a-recruitment-intro"><PageHead title="Recruitment" text="Read-only candidate applications list. Every view is logged." /></div>
       <Alert>{error}</Alert>
       <div className="a-card a-recruitment-card">
         <div className="a-filters">
