@@ -282,5 +282,6 @@
   .a-form-actions .a-btn{flex:1}
 }
 
-/* Keep recruitment labels readable against light admin surfaces. */
-.a-recruitment-intro .a-sub,.a-recruitment-card .a-sub,.a-recruitment-card .a-table th{color:var(--a-muted-fg,#71717a)}
+/* Keep recruitment & requirements labels readable against light admin surfaces. */
+.a-recruitment-intro .a-sub,.a-recruitment-card .a-sub,.a-recruitment-card .a-table th,
+.a-requirements-card .a-sub,.a-requirements-card .a-table th,.a-pagehead .a-sub{color:var(--a-muted-fg,#71717a)}
