@@ -4,6 +4,7 @@ Add a line for every change, newest first. Format: date, who, what, and the task
 
 ## 22 Dec 2026
 
+- Added `JobSeeker` model and `/api/admin/resumes/match` search API (`server/src/routes/resumes.js`) scoring and sorting profiles by skills overlap, experience level, and location (contains), skipping deleted users, with pagination and signed resume links (`#691`).
 - Refined the Requirements admin page (`client/src/admin/Requirements.jsx`, `client/src/admin/admin.css`) with consistent admin form/filter/table styling, reset filter button, and responsive mobile layout (`#690`).
 
 ## 21 Dec 2026
