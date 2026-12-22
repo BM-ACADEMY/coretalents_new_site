@@ -125,6 +125,20 @@ test('requirements API supports create, list, edit, change status, and enforces 
     const statusBody = await statusRes.json();
     assert.equal(statusBody.requirement.status, 'Closed');
 
+    const closedFilterRes = await fetch(`${baseUrl}/api/admin/requirements?status=Closed`, {
+      headers: { Authorization: `Bearer ${telecallerToken}` },
+    });
+    assert.equal(closedFilterRes.status, 200);
+    const closedFilterBody = await closedFilterRes.json();
+    assert.equal(closedFilterBody.requirements.length, 1);
+
+    const openFilterRes = await fetch(`${baseUrl}/api/admin/requirements?status=Open`, {
+      headers: { Authorization: `Bearer ${telecallerToken}` },
+    });
+    assert.equal(openFilterRes.status, 200);
+    const openFilterBody = await openFilterRes.json();
+    assert.equal(openFilterBody.requirements.length, 0);
+
     const badStatusRes = await fetch(`${baseUrl}/api/admin/requirements/${id}/status`, {
       method: 'PATCH',
       headers: { Authorization: `Bearer ${telecallerToken}`, 'Content-Type': 'application/json' },

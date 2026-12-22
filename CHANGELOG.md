@@ -2,6 +2,10 @@
 
 Add a line for every change, newest first. Format: date, who, what, and the task number from `docs/TASKS.md`.
 
+## 22 Dec 2026
+
+- Refined the Requirements admin page (`client/src/admin/Requirements.jsx`, `client/src/admin/admin.css`) with consistent admin form/filter/table styling, reset filter button, and responsive mobile layout (`#690`).
+
 ## 21 Dec 2026
 
 - Added `Requirement` model and `/api/admin/requirements` CRUD + status change endpoints (`title`, `openings`, `skills`, `experience`, `location`, `notes`, `status`, `createdBy`) with `ct_requirement_manage` permission enforcement and updated the Requirements admin UI (`#689`).
