@@ -9,6 +9,7 @@ import { adminPopups, publicPopups } from './routes/popups.js';
 import { recruitmentRouter } from './routes/recruitment.js';
 import { requirementsRouter } from './routes/requirements.js';
 import { applicationsRouter } from './routes/applications.js';
+import { resumesRouter } from './routes/resumes.js';
 import leadCopy from './routes/leadCopy.js';
 import { syncAdmin, seedPopups } from './seed.js';
 
@@ -28,6 +29,7 @@ app.use('/api/admin/popups', adminPopups);
 app.use('/api/admin/recruitment', recruitmentRouter);
 app.use('/api/admin/requirements', requirementsRouter);
 app.use('/api/admin/applications', applicationsRouter);
+app.use('/api/admin/resumes', resumesRouter);
 app.use('/api/popups', publicPopups);
 app.use('/api/lead-copy', leadCopy);
 
