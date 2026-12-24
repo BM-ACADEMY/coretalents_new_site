@@ -2,6 +2,10 @@
 
 Add a line for every change, newest first. Format: date, who, what, and the task number from `docs/TASKS.md`.
 
+## 24 Dec 2026
+
+- Added `Shortlist` model (`server/src/models/Shortlist.js`) with unique `(requirementId, candidateId)` index, `/api/admin/requirements/:id/matches` and `/api/admin/requirements/:id/shortlist` endpoints, and **Matches** / **Shortlisted** tabs with note support in `Requirements.jsx` (`#692`).
+
 ## 22 Dec 2026
 
 - Added `JobSeeker` model and `/api/admin/resumes/match` search API (`server/src/routes/resumes.js`) scoring and sorting profiles by skills overlap, experience level, and location (contains), skipping deleted users, with pagination and signed resume links (`#691`).

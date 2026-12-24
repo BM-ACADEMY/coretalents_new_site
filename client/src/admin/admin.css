@@ -276,6 +276,11 @@
 .a-recruitment-card .a-pager,.a-requirements-card .a-pager{padding:0 16px 16px}
 .a-form-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
 .a-select-sm{height:30px;padding:0 8px;font-size:.8rem;min-width:124px}
+.a-row-actions{display:flex;gap:6px;flex-wrap:nowrap}
+.a-requirements-card .a-table td:nth-child(3){white-space:normal;min-width:120px;max-width:200px}
+.a-tabs{display:flex;gap:8px;padding:12px 20px;border-bottom:1px solid var(--a-border);flex-wrap:wrap}
+.a-note-input{min-width:150px;height:30px;font-size:.8rem}
+.a-shortlist-act{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}
 @media(max-width:479px){
   .a-recruitment-card .a-filters,.a-requirements-card .a-filters{grid-template-columns:minmax(0,1fr)}
   .a-recruitment-reset .a-btn{width:100%}

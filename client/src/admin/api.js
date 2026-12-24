@@ -61,6 +61,22 @@ export const listRequirements = (params = {}) => {
 export const createRequirement = (body) => request('/requirements', { method: 'POST', body });
 export const updateRequirement = (id, body) => request(`/requirements/${id}`, { method: 'PUT', body });
 export const setRequirementStatus = (id, status) => request(`/requirements/${id}/status`, { method: 'PATCH', body: { status } });
+export const listRequirementMatches = (id, params = {}) => {
+  const query = new URLSearchParams();
+  for (const [k, v] of Object.entries(params)) {
+    if (v !== undefined && v !== null && String(v).trim() !== '') query.set(k, String(v).trim());
+  }
+  const qs = query.toString();
+  return request(`/requirements/${id}/matches${qs ? `?${qs}` : ''}`);
+};
+export const listShortlist = (id) => request(`/requirements/${id}/shortlist`);
+export const addToShortlist = (id, candidateId, note = '') => request(`/requirements/${id}/shortlist`, {
+  method: 'POST',
+  body: { candidateId, note },
+});
+export const removeFromShortlist = (id, candidateId) => request(`/requirements/${id}/shortlist/${candidateId}`, {
+  method: 'DELETE',
+});
 export const listApplications = (params = {}) => {
   const query = new URLSearchParams();
   for (const [k, v] of Object.entries(params)) {
