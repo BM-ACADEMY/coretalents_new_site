@@ -4,6 +4,7 @@ Add a line for every change, newest first. Format: date, who, what, and the task
 
 ## 24 Dec 2026
 
+- Completed `#693` check and hand-over verification: full server test suite (11/11), client SPA build, client tests (2/2), Telecaller role permission tests, and live VPS `.env` check (`PROTECT_DOCUMENT_UPLOADS` not yet set on `/var/www/coretalents_new_site/server/.env` — flagged for manual `.env` update before deploy).
 - Added `Shortlist` model (`server/src/models/Shortlist.js`) with unique `(requirementId, candidateId)` index, `/api/admin/requirements/:id/matches` and `/api/admin/requirements/:id/shortlist` endpoints, and **Matches** / **Shortlisted** tabs with note support in `Requirements.jsx` (`#692`).
 
 ## 22 Dec 2026
