@@ -1,6 +1,17 @@
 import { useEffect, useState } from 'react';
 import { Plus } from '@phosphor-icons/react';
-import { createRequirement, listRequirements, setRequirementStatus, updateRequirement } from './api';
+import { API_URL } from '../lib/api';
+import {
+  addToShortlist,
+  createRequirement,
+  listRequirementMatches,
+  listRequirements,
+  listShortlist,
+  removeFromShortlist,
+  setRequirementStatus,
+  updateRequirement,
+} from './api';
+import { signedResumeHref } from './recruitmentLinks.js';
 import { Alert, Badge, PageHead } from './ui';
 
 const STATUSES = ['Open', 'In Progress', 'Closed'];
@@ -25,6 +36,14 @@ export default function Requirements() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
 
+  const [selectedReq, setSelectedReq] = useState(null);
+  const [activeTab, setActiveTab] = useState('matches');
+  const [matches, setMatches] = useState([]);
+  const [shortlist, setShortlist] = useState([]);
+  const [candidatesLoading, setCandidatesLoading] = useState(false);
+  const [noteByCandidate, setNoteByCandidate] = useState({});
+  const [busyCandidateId, setBusyCandidateId] = useState('');
+
   async function load(params = { status: filterStatus, search }) {
     setLoading(true);
     try {
@@ -42,6 +61,60 @@ export default function Requirements() {
     load({ status: filterStatus, search });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filterStatus, search]);
+
+  async function loadCandidates(reqItem) {
+    if (!reqItem) return;
+    setCandidatesLoading(true);
+    setError('');
+    try {
+      const [mRes, sRes] = await Promise.all([
+        listRequirementMatches(reqItem.id),
+        listShortlist(reqItem.id),
+      ]);
+      setMatches(mRes.matches || []);
+      setShortlist(sRes.shortlist || []);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setCandidatesLoading(false);
+    }
+  }
+
+  function openCandidates(reqItem, tab = 'matches') {
+    setSelectedReq(reqItem);
+    setActiveTab(tab);
+    loadCandidates(reqItem);
+  }
+
+  async function handleShortlist(candidateId) {
+    if (!selectedReq || busyCandidateId) return;
+    setBusyCandidateId(candidateId);
+    setError('');
+    try {
+      const note = noteByCandidate[candidateId] || '';
+      await addToShortlist(selectedReq.id, candidateId, note);
+      setNoteByCandidate((prev) => ({ ...prev, [candidateId]: '' }));
+      await loadCandidates(selectedReq);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setBusyCandidateId('');
+    }
+  }
+
+  async function handleRemoveShortlist(candidateId) {
+    if (!selectedReq || busyCandidateId) return;
+    setBusyCandidateId(candidateId);
+    setError('');
+    try {
+      await removeFromShortlist(selectedReq.id, candidateId);
+      await loadCandidates(selectedReq);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setBusyCandidateId('');
+    }
+  }
 
   function openNew() {
     setEditingId(null);
@@ -268,7 +341,14 @@ export default function Requirements() {
                     </td>
                     <td><Badge>{item.createdBy}</Badge></td>
                     <td>
-                      <button type="button" className="a-btn a-btn-outline a-btn-sm" onClick={() => openEdit(item)}>Edit</button>
+                      <div className="a-row-actions">
+                        <button type="button" className="a-btn a-btn-outline a-btn-sm" onClick={() => openCandidates(item, 'matches')}>
+                          Candidates
+                        </button>
+                        <button type="button" className="a-btn a-btn-outline a-btn-sm" onClick={() => openEdit(item)}>
+                          Edit
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}
@@ -277,6 +357,174 @@ export default function Requirements() {
           </div>
         )}
       </div>
+
+      {selectedReq && (
+        <div className="a-card a-requirements-card" aria-busy={candidatesLoading}>
+          <div className="a-card-head">
+            <div>
+              <h2 className="a-h2">Candidates for {selectedReq.title}</h2>
+              <small className="a-sub">
+                {[
+                  (selectedReq.skills || []).join(', '),
+                  selectedReq.experience,
+                  selectedReq.location,
+                ].filter(Boolean).join(' · ') || 'All profiles'}
+              </small>
+            </div>
+            <button type="button" className="a-btn a-btn-outline a-btn-sm" onClick={() => setSelectedReq(null)}>
+              Close
+            </button>
+          </div>
+
+          <div className="a-tabs" role="tablist" aria-label="Candidate views">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'matches'}
+              className="a-chip"
+              aria-pressed={activeTab === 'matches'}
+              onClick={() => setActiveTab('matches')}
+            >
+              Matches ({matches.length})
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'shortlisted'}
+              className="a-chip"
+              aria-pressed={activeTab === 'shortlisted'}
+              onClick={() => setActiveTab('shortlisted')}
+            >
+              Shortlisted ({shortlist.length})
+            </button>
+          </div>
+
+          {candidatesLoading && <p className="a-empty-line" role="status">Loading candidates…</p>}
+
+          {!candidatesLoading && activeTab === 'matches' && (
+            !matches.length
+              ? <p className="a-empty-line">No matching job seeker profiles found.</p>
+              : (
+                <div className="a-table-wrap" role="region" aria-label="Matched candidates table" tabIndex={0}>
+                  <table className="a-table">
+                    <thead>
+                      <tr>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <th>Skills</th>
+                        <th>Experience</th>
+                        <th>Score</th>
+                        <th>Resume</th>
+                        <th>Shortlist</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {matches.map((m) => {
+                        const resumeHref = signedResumeHref(m.resumeUrl, API_URL);
+                        return (
+                          <tr key={m.id}>
+                            <td>
+                              <strong>{m.name}</strong>
+                              {m.location ? <small className="a-sub">{m.location}</small> : null}
+                            </td>
+                            <td>{m.phone}</td>
+                            <td>{(m.skills || []).join(', ') || '–'}</td>
+                            <td>{m.experienceLevel || '–'}</td>
+                            <td><Badge>{m.score}</Badge></td>
+                            <td>
+                              {resumeHref ? (
+                                <a className="a-link" href={resumeHref} target="_blank" rel="noopener noreferrer">View resume</a>
+                              ) : '–'}
+                            </td>
+                            <td>
+                              {m.shortlisted ? (
+                                <Badge tone="live">Shortlisted</Badge>
+                              ) : (
+                                <div className="a-shortlist-act">
+                                  <input
+                                    className="a-input a-note-input"
+                                    type="text"
+                                    aria-label={`Note for ${m.name}`}
+                                    placeholder="Shortlist note..."
+                                    value={noteByCandidate[m.id] || ''}
+                                    onChange={(e) => setNoteByCandidate((prev) => ({ ...prev, [m.id]: e.target.value }))}
+                                  />
+                                  <button
+                                    type="button"
+                                    className="a-btn a-btn-primary a-btn-sm"
+                                    disabled={busyCandidateId === m.id}
+                                    onClick={() => handleShortlist(m.id)}
+                                  >
+                                    {busyCandidateId === m.id ? 'Adding…' : 'Shortlist'}
+                                  </button>
+                                </div>
+                              )}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              )
+          )}
+
+          {!candidatesLoading && activeTab === 'shortlisted' && (
+            !shortlist.length
+              ? <p className="a-empty-line">No candidates shortlisted yet.</p>
+              : (
+                <div className="a-table-wrap" role="region" aria-label="Shortlisted candidates table" tabIndex={0}>
+                  <table className="a-table">
+                    <thead>
+                      <tr>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <th>Skills</th>
+                        <th>Note</th>
+                        <th>Added by</th>
+                        <th>Resume</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {shortlist.map((entry) => {
+                        const cand = entry.candidate;
+                        const resumeHref = signedResumeHref(cand?.resumeUrl, API_URL);
+                        return (
+                          <tr key={entry.id}>
+                            <td>
+                              <strong>{cand?.name || entry.candidateId}</strong>
+                              {cand?.location ? <small className="a-sub">{cand.location}</small> : null}
+                            </td>
+                            <td>{cand?.phone || '–'}</td>
+                            <td>{(cand?.skills || []).join(', ') || '–'}</td>
+                            <td>{entry.note || '–'}</td>
+                            <td><Badge>{entry.addedBy}</Badge></td>
+                            <td>
+                              {resumeHref ? (
+                                <a className="a-link" href={resumeHref} target="_blank" rel="noopener noreferrer">View resume</a>
+                              ) : '–'}
+                            </td>
+                            <td>
+                              <button
+                                type="button"
+                                className="a-btn a-btn-outline a-btn-sm"
+                                disabled={busyCandidateId === entry.candidateId}
+                                onClick={() => handleRemoveShortlist(entry.candidateId)}
+                              >
+                                {busyCandidateId === entry.candidateId ? 'Removing…' : 'Remove'}
+                              </button>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              )
+          )}
+        </div>
+      )}
     </>
   );
 }
