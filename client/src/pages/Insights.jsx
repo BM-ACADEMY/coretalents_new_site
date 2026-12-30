@@ -50,7 +50,7 @@ export function ArticlePage() {
             <Body />
           </Prose>
         </section>
-        <CtaBand heading="Planning your post-festival hiring?" text="Send us the requirement and get a written proposal within 24 hours." />
+        <CtaBand heading={a.ctaHeading || 'Planning your post-festival hiring?'} text="Send us the requirement and get a written proposal within 24 hours." />
       </>
     );
   }

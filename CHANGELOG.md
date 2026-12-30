@@ -2,6 +2,10 @@
 
 Add a line for every change, newest first. Format: date, who, what, and the task number from `docs/TASKS.md`.
 
+## 30 Dec 2026
+
+- New Insights article: New Year wishes for hiring partners in Pondicherry (`/insights/new-year-wishes-hiring-partners-pondicherry`), with copy buttons (`client/src/components/Wishes.jsx`), sitemap entry and an optional per-article closing heading (`ctaHeading`) in `Insights.jsx` (`SEO-09`).
+
 ## 24 Dec 2026
 
 - Completed `#693` check and hand-over verification: full server test suite (11/11), client SPA build, client tests (2/2), Telecaller role permission tests, and live VPS `.env` check (`PROTECT_DOCUMENT_UPLOADS` not yet set on `/var/www/coretalents_new_site/server/.env` — flagged for manual `.env` update before deploy).

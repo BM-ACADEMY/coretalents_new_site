@@ -1,6 +1,6 @@
 # Tasks
 
-Last updated: 7 Nov 2026. Update this file in every pull request. Status: `[ ]` open, `[x]` done. Put the proof link after each finished task.
+Last updated: 30 Dec 2026. Update this file in every pull request. Status: `[ ]` open, `[x]` done. Put the proof link after each finished task.
 
 Go-live is blocked until section A items 1 to 3 are done and the go-live checklist passes (`docs/GO_LIVE_CHECKLIST.md`). Meta ads must not start until a test lead receives the automatic reply.
 
@@ -52,6 +52,10 @@ Go-live is blocked until section A items 1 to 3 are done and the go-live checkli
 8. [ ] Privacy policy and terms cover lead forms and candidate data; consent line on every form. Due: Mon 16 Nov
 9. [ ] Job Promotion page says job reels are sold through Velai Vaaippu at Rs 500 per opening. Remove Rs 999 and Rs 2,499 anywhere. Due: Fri 13 Nov
 10. [ ] Free job-listing and empanelment link in the header. Due: Mon 16 Nov
+
+### Insights articles
+
+1. [ ] **SEO-09 New Year wishes for hiring partners** (`/insights/new-year-wishes-hiring-partners-pondicherry`). Written and build-tested; tick after it is merged and live. Best before 1 Jan 2027
 
 ### Housekeeping
 

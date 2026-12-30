@@ -343,6 +343,14 @@ html:has(.form-success){overflow:hidden}
 .post h3 a{color:var(--ink)}
 .post p{margin:0 0 .7em;font-size:.97rem}
 .article-meta{font-size:.88rem;color:var(--muted);margin:0 0 1.4em}
+/* copy-ready messages (components/Wishes.jsx) */
+.prose > .wishes{list-style:none;margin:0 0 1.8em;padding:0;display:grid;gap:12px}
+.wish{display:flex;gap:18px;align-items:flex-start;justify-content:space-between;margin:0;padding:18px 20px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.wish::before{content:none}
+.wish p{margin:0;color:var(--ink);white-space:pre-line;overflow-wrap:anywhere}
+.wish-copy{flex-shrink:0;min-height:40px;padding:8px 16px;border:0;border-radius:var(--pill);background:var(--tint);color:var(--navy);font:inherit;font-size:.88rem;font-weight:600;cursor:pointer}
+.wish-copy:hover{background:#dde8f3}
+@media (max-width:560px){.wish{flex-direction:column;gap:12px}}
 .post .meta{display:inline-block;font-size:.8rem;font-weight:600;color:var(--accent-deep);background:var(--accent-soft);border-radius:var(--pill);padding:3px 11px}
 
 /* ---------- footer ---------- */

@@ -290,6 +290,16 @@ export const LOCATIONS = [
 
 export const ARTICLES = [
   {
+    slug: 'new-year-wishes-hiring-partners-pondicherry',
+    seoTitle: 'New Year Wishes for Hiring Partners 2027 | CoreTalents',
+    title: 'New Year wishes for hiring partners in Pondicherry',
+    metaDesc: 'Copy-ready New Year 2027 wishes for hiring partners, clients and candidates in Pondicherry, for WhatsApp, email and LinkedIn. Pick one and send it today.',
+    desc: 'Copy-ready messages for recruitment partners, clients and candidates, and a simple way to turn the greeting into a 2027 hiring plan.',
+    published: '2026-12-30',
+    link: '/services/recruitment-staffing',
+    ctaHeading: 'Planning your 2027 hiring?',
+  },
+  {
     slug: 'post-deepavali-hiring-plan-tamil-nadu',
     seoTitle: 'Post-Diwali Hiring Plan for Tamil Nadu Firms | CoreTalents',
     title: 'Post-Deepavali hiring: how employers in Tamil Nadu can plan ahead',
